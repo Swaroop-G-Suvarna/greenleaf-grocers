@@ -15,7 +15,7 @@ python run.py
 ```
 
 | Demo login | Can do |
-|---|---|---|
+|---|---|
 | admin | Everything |
 | cashier | Billing and their own bills |
 
