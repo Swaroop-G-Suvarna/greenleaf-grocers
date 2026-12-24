@@ -46,7 +46,7 @@ def seed(path, months=6, bills=900, today=None):
             low, high = SHELF_LIFE.get(category, (90, 540))
             pid = models.save_product(db, {
                 "name": name, "category": category, "unit_price": price,
-                "stock_qty": 100, "reorder_level": rng.randint(8, 20),
+                "stock_qty": rng.randint(25, 150), "reorder_level": rng.randint(8, 20),
                 "expiry_date": (today + timedelta(days=rng.randint(low, high))).isoformat(),
                 "supplier_id": rng.choice(suppliers)})
             products.append((pid, int(price) * 100))
