@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card narrow">
+  <h1>{{ 'Edit' if product_id else 'Add' }} product</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Name <input name="name" value="{{ values.get('name','') }}" required maxlength="100"></label>
+  <label>Category <input name="category" list="cats" value="{{ values.get('category','') }}" required maxlength="50"></label>
+  <datalist id="cats">{% for c in categories %}<option>{{ c }}</option>{% endfor %}</datalist>
+  <label>Unit price (₹) <input name="unit_price" type="number" step="0.01" min="0.01" value="{{ values.get('unit_price','') }}" required></label>
+  <label>Stock quantity <input name="stock_qty" type="number" min="0" value="{{ values.get('stock_qty','') }}" required></label>
+  <label>Reorder level <input name="reorder_level" type="number" min="0" value="{{ values.get('reorder_level','') }}" required></label>
+  <label>Expiry date <input name="expiry_date" type="date" value="{{ values.get('expiry_date') or '' }}"></label>
+  <label>Supplier <select name="supplier_id"><option value="">None</option>
+    {% for s in suppliers %}<option value="{{ s.supplier_id }}" {{ 'selected' if values.get('supplier_id')|string == s.supplier_id|string }}>{{ s.name }}</option>{% endfor %}</select></label>
+  <button>Save</button>
+</form>
+{% endblock %}

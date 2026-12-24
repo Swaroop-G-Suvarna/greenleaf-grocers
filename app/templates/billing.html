@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New bill</h1>
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div id="lines">
+  {% for pid, qty in rows %}
+    <div class="bar line">
+      <select name="product_id" aria-label="Product"><option value="">Choose a product</option>
+        {% for p in products %}<option value="{{ p.product_id }}" data-price="{{ p.unit_price }}" {{ 'selected' if pid == p.product_id|string }}>{{ p.name }} — ₹{{ p.unit_price|money }} ({{ p.stock_qty }} left)</option>{% endfor %}</select>
+      <input name="quantity" type="number" min="1" value="{{ qty }}" aria-label="Quantity">
+      <button type="button" class="plain remove">Remove</button>
+    </div>
+  {% endfor %}
+  </div>
+  <p><button type="button" id="add" class="plain">+ Add item</button></p>
+  <label>Discount % <input name="discount" id="discount" type="number" min="0" max="100" step="0.01" value="{{ discount }}"></label>
+  <p>Estimated total: <b id="total">₹0.00</b></p>
+  <button>Save bill</button>
+</form>
+<script src="{{ url_for('static', filename='billing.js') }}"></script>
+{% endblock %}

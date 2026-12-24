@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+<form class="bar">
+  <input name="q" value="{{ q }}" placeholder="Search by name" aria-label="Search by name">
+  <select name="category" aria-label="Category"><option value="">All categories</option>
+    {% for c in categories %}<option {{ 'selected' if c == category }}>{{ c }}</option>{% endfor %}</select>
+  <select name="status" aria-label="Status"><option value="">All stock</option>
+    <option value="low" {{ 'selected' if status == 'low' }}>Low stock</option>
+    <option value="expiring" {{ 'selected' if status == 'expiring' }}>Expired or expiring</option></select>
+  <button>Filter</button>
+  <a class="button" href="{{ url_for('products.edit') }}">Add product</a>
+  <a href="{{ url_for('products.export_csv') }}">Export CSV</a>
+</form>
+<form class="bar" method="post" action="{{ url_for('products.import_csv') }}" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Import CSV <input type="file" name="file" accept=".csv" required></label>
+  <button>Import</button>
+</form>
+<div class="scroll"><table>
+  <tr><th>Name</th><th>Category</th><th>Price (₹)</th><th>Stock</th><th>Reorder at</th><th>Expiry</th><th>Actions</th></tr>
+  {% for p in products %}
+  <tr class="{{ 'low' if p.stock_qty <= p.reorder_level }}">
+    <td>{{ p.name }}</td><td>{{ p.category }}</td><td>{{ p.unit_price|money }}</td>
+    <td>{{ p.stock_qty }}</td><td>{{ p.reorder_level }}</td><td>{{ p.expiry_date or '-' }}</td>
+    <td class="actions"><a href="{{ url_for('products.edit', product_id=p.product_id) }}">Edit</a>
+      <form method="post" action="{{ url_for('products.delete', product_id=p.product_id) }}" onsubmit="return confirm('Delete this product?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="plain">Delete</button></form></td>
+  </tr>
+  {% else %}<tr><td colspan="7">No products match.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

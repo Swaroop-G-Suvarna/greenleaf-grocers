@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My bills today</h1>
+<p><a class="button" href="{{ url_for('billing.new') }}">New bill</a></p>
+<p>{{ bills|length }} bills, ₹{{ total|money }} in total.</p>
+<table>
+  <tr><th>Bill</th><th>Time</th><th>Total (₹)</th></tr>
+  {% for b in bills %}<tr><td><a href="{{ url_for('billing.receipt', sale_id=b.sale_id) }}">#{{ b.sale_id }}</a></td><td>{{ b.sale_time }}</td><td>{{ b.total_amount|money }}</td></tr>
+  {% else %}<tr><td colspan="3">No bills yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

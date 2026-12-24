@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Suppliers</h1>
+<form method="post" class="bar">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input name="name" placeholder="Name" aria-label="Name" required>
+  <input name="phone" placeholder="Phone" aria-label="Phone">
+  <input name="email" type="email" placeholder="Email" aria-label="Email">
+  <button>Add supplier</button>
+</form>
+<table><tr><th>Name</th><th>Phone</th><th>Email</th></tr>
+  {% for s in suppliers %}<tr><td>{{ s.name }}</td><td>{{ s.phone }}</td><td>{{ s.email }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

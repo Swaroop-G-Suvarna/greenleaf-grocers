@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block content %}
+<h1>Reports</h1>
+<form class="bar">
+  <label>From <input type="date" name="start" value="{{ start }}"></label>
+  <label>To <input type="date" name="end" value="{{ end }}"></label>
+  <label>Chart view <select name="metric">
+    <option value="revenue">Revenue</option>
+    <option value="quantity" {{ 'selected' if metric == 'quantity' }}>Quantity</option></select></label>
+  <button>Apply</button>
+</form>
+<div class="kpis">
+  <div class="card">Total revenue<b>₹{{ '{:,.2f}'.format(kpi.revenue) }}</b>{{ kpi.bills }} bills</div>
+  <div class="card">Average bill value<b>₹{{ '{:,.2f}'.format(kpi.average_bill) }}</b></div>
+  <div class="card">Stock turnover<b>{{ '%.2f'|format(kpi.turnover) }}×</b>units sold ÷ current stock</div>
+  <div class="card">Low-stock items<b>{{ kpi.low_stock }}</b></div>
+  <div class="card">Top category share<b>{{ kpi.top_share }}%</b>{{ kpi.top_category }}</div>
+</div>
+{% for c in charts if c %}<img class="chart" src="data:image/png;base64,{{ c }}" alt="Sales chart {{ loop.index }}; figures are in the tables below">{% endfor %}
+
+{% macro heading(title, name) %}<h2>{{ title }} <a class="small" href="{{ url_for('reports.export', name=name, start=start, end=end) }}">CSV</a></h2>{% endmacro %}
+{{ heading('Monthly sales', 'monthly') }}
+{{ table(monthly, [('period','Month'), ('bills','Bills'), ('quantity','Units'), ('revenue','Revenue (₹)')]) }}
+{{ heading('Top 10 products', 'top_products') }}
+{{ table(top, [('name','Product'), ('quantity','Units'), ('revenue','Revenue (₹)')]) }}
+{{ heading('Category share', 'categories') }}
+{{ table(share, [('category','Category'), ('quantity','Units'), ('revenue','Revenue (₹)'), ('share','Share %')]) }}
+{{ heading('Slow-moving (under 5 units in the last 30 days)', 'slow_moving') }}
+{{ table(slow, [('name','Product'), ('category','Category'), ('stock_qty','In stock'), ('units_sold','Sold')]) }}
+{{ heading('Daily sales', 'daily') }}
+{{ table(daily, [('period','Date'), ('bills','Bills'), ('quantity','Units'), ('revenue','Revenue (₹)')]) }}
+<p>Stock reports: <a href="{{ url_for('reports.export', name='low_stock') }}">Low stock CSV</a> ·
+  <a href="{{ url_for('reports.export', name='expiry') }}">Expiry CSV</a></p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import table %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="kpis">
+  <div class="card">Revenue today<b>₹{{ '{:,.2f}'.format(today.revenue) }}</b>{{ today.bills }} bills</div>
+  <div class="card">Revenue this month<b>₹{{ '{:,.2f}'.format(month.revenue) }}</b>{{ month.bills }} bills</div>
+  <div class="card">Average bill (month)<b>₹{{ '{:,.2f}'.format(month.average_bill) }}</b></div>
+  <div class="card">Low-stock items<b>{{ month.low_stock }}</b></div>
+  <div class="card">Top category (month)<b>{{ month.top_category }}</b>{{ month.top_share }}% of sales</div>
+</div>
+<h2>Low-stock alerts</h2>
+{{ table(low, [('name','Product'), ('category','Category'), ('stock_qty','In stock'), ('reorder_level','Reorder level')]) }}
+<h2>Expired or expiring within 15 days</h2>
+{{ table(expiry, [('name','Product'), ('stock_qty','In stock'), ('expiry_date','Expiry date'), ('status','Status')]) }}
+{% endblock %}

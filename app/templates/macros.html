@@ -1,0 +1,7 @@
+{% macro table(rows, columns) %}
+<div class="scroll"><table>
+  <tr>{% for key, title in columns %}<th>{{ title }}</th>{% endfor %}</tr>
+  {% for row in rows %}<tr>{% for key, title in columns %}<td>{{ '%.2f'|format(row[key]) if key == 'revenue' else row[key] }}</td>{% endfor %}</tr>
+  {% else %}<tr><td colspan="{{ columns|length }}">Nothing to show.</td></tr>{% endfor %}
+</table></div>
+{% endmacro %}
