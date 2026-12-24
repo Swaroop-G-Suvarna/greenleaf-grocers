@@ -14,13 +14,11 @@ python seed_data.py
 python run.py                   
 ```
 
-| Demo login | Password | Can do |
+| Demo login | Can do |
 |---|---|---|
-| admin | admin123 | Everything |
-| cashier | cashier123 | Billing and their own bills |
+| admin | Everything |
+| cashier | Billing and their own bills |
 
-These passwords are for demonstration only. For real use, skip the seed script and create accounts with
-`flask --app run create-user <name> admin`.
 
 ## Features
 
