@@ -1,4 +1,4 @@
-# GreenLeaf Grocers: Inventory & Sales Management
+# Green Leaf Grocers: Inventory & Sales Management
 
 A Flask + SQLite web app for products, stock, billing and sales analytics.
 
@@ -8,10 +8,10 @@ Needs Python 3.10 or newer.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate        
 pip install -r requirements.txt
-python seed_data.py              # 60 products and about 900 bills; --reset to start over
-python run.py                    # open http://127.0.0.1:5000
+python seed_data.py              
+python run.py                   
 ```
 
 | Demo login | Password | Can do |
